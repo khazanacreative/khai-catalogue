@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { MapPin, Phone, Mail, Clock, MessageCircle } from "lucide-react";
 import { useLanguage } from "@/src/contexts/LanguageContext";
+import SEO from "@/src/components/SEO";
 
 const CONTACT_INFO = {
   address: "Natura Residences Cluster Springfield A5-11, Buduran, Sidoarjo, Jawa Timur, Indonesia 61252",
@@ -14,8 +15,31 @@ const CONTACT_INFO = {
 export default function Contact() {
   const { lang } = useLanguage();
 
+  const localBusinessSchema = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Khai Apparel",
+    "image": "https://khai-catalogue.khazanacreative.com/khai-logo.jpg",
+    "telephone": CONTACT_INFO.phone,
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Natura Residences Cluster Springfield A5-11, Buduran",
+      "addressLocality": "Sidoarjo",
+      "addressRegion": "Jawa Timur",
+      "postalCode": "61252",
+      "addressCountry": "ID"
+    },
+    "url": window.location.href
+  };
+
   return (
     <div className="bg-background text-foreground min-h-screen">
+      <SEO
+        title="Hubungi Khai Apparel — Layanan Pelanggan & Alamat Sidoarjo"
+        description="Hubungi Khai Apparel di Sidoarjo. Layanan tanya jawab produk, custom order, atau kerjasama kemitraan via WhatsApp fast response."
+        keywords="kontak khai apparel, alamat toko kaos sidoarjo, alamat produsen jersey, no wa custom kaos, hubungi brand lokal"
+        schema={localBusinessSchema}
+      />
       {/* Header */}
       <section className="border-b border-border">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">

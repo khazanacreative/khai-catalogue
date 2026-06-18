@@ -7,6 +7,7 @@ import { useLanguage } from "@/src/contexts/LanguageContext";
 import MarkdownContent from "@/src/components/MarkdownContent";
 import { cn } from "@/src/lib/utils";
 import { useCart } from "@/src/contexts/CartContext";
+import SEO from "@/src/components/SEO";
 
 export default function ProductDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -96,8 +97,35 @@ export default function ProductDetail() {
     );
   }
 
+  // Generate dynamic product schema JSON-LD
+  const priceNum = parseFloat(product.price.replace(/[^0-9.-]+/g, "")) || 0;
+  const isAvailable = parseFloat(product.stock) > 0;
+  const productSchema = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": product.name,
+    "image": product.image_url ? [product.image_url] : [],
+    "description": product.description,
+    "sku": `KHAI-${product.id || product.slug}`,
+    "offers": {
+      "@type": "Offer",
+      "url": window.location.href,
+      "priceCurrency": "IDR",
+      "price": priceNum,
+      "availability": isAvailable ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+      "priceValidUntil": "2030-01-01"
+    }
+  };
+
   return (
     <div className="bg-background min-h-screen text-foreground">
+      <SEO
+        title={`${product.name} — Khai Apparel Premium`}
+        description={product.description}
+        keywords={`${product.name.toLowerCase()}, ${product.category.toLowerCase()}, pakaian olahraga, brand lokal Sidoarjo, apparel anak muda, fashion sporty`}
+        image={product.image_url}
+        schema={productSchema}
+      />
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}

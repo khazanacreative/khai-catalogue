@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, MessageCircle, Flame } from "lucide-react";
 import { useLanguage } from "@/src/contexts/LanguageContext";
 import { CATALOG_ITEMS } from "@/src/data/catalogProducts";
+import SEO from "@/src/components/SEO";
 import khaiLogo from "@/src/assets/khai-logo.jpg";
 import heroSocks from "@/src/assets/product-socks.webp";
 import heroCap from "@/src/assets/product-cap-black.webp";
@@ -16,6 +17,36 @@ export default function Home() {
 
   return (
     <div className="bg-background text-foreground min-h-screen">
+      <SEO
+        title="Khai Apparel — Brand Sporty & Casual Apparel Anak Muda | Katalog Resmi"
+        description="Khai Apparel (Est. 2017) menghadirkan koleksi pakaian sporty, streetwear, jersey premium, jaket parasit, topi trucker, tas, dan kaos kaki untuk fashion anak muda kreatif."
+        keywords="khai apparel, apparel anak muda, brand lokal Sidoarjo, pakaian olahraga sporty, jersey dryfit jacquard, jaket parasit premium, kaos kaki sporty, sandal selop, fashion kasual"
+        schema={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": "https://khai-catalogue.khazanacreative.com/#organization",
+              "name": "Khai Apparel",
+              "url": "https://khai-catalogue.khazanacreative.com/",
+              "logo": "https://khai-catalogue.khazanacreative.com/khai-logo.jpg",
+              "sameAs": [
+                "https://www.instagram.com/khai.apparel"
+              ]
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://khai-catalogue.khazanacreative.com/#website",
+              "url": "https://khai-catalogue.khazanacreative.com/",
+              "name": "Khai Apparel",
+              "description": "Khai Apparel — koleksi apparel, topi, kaos kaki, sandal, tas, dan jaket berkualitas. Order via WhatsApp.",
+              "publisher": {
+                "@id": "https://khai-catalogue.khazanacreative.com/#organization"
+              }
+            }
+          ]
+        }}
+      />
       {/* Spectacular Hero Showcase */}
       <section className="relative overflow-hidden border-b border-border py-16 md:py-24 lg:py-28">
         {/* Futuristic glowing backdrop blobs */}
@@ -245,9 +276,99 @@ export default function Home() {
                       </h3>
                     </div>
                   </Link>
-                </motion.div>
+              </motion.div>
               );
             })}
+          </div>
+        </div>
+      </section>
+      {/* Brand About & SEO Content Section */}
+      <section className="border-t border-border bg-muted/10 relative overflow-hidden py-24">
+        {/* Decorative backdrop glow */}
+        <div className="absolute top-[20%] left-[-10%] w-[30%] aspect-square rounded-full bg-primary/5 blur-[80px] pointer-events-none" />
+        
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="grid md:grid-cols-12 gap-12 items-center">
+            {/* Left Col: Headings & Visual Accent */}
+            <div className="md:col-span-5 space-y-4">
+              <span className="text-xs uppercase tracking-[0.3em] text-primary font-mono block">
+                {lang === "id" ? "Tentang Kami" : "About the Brand"}
+              </span>
+              <h2 className="text-3xl md:text-4.5xl font-black tracking-tight uppercase leading-none text-foreground">
+                {lang === "id" ? (
+                  <>
+                    Sporty & Casual <br />
+                    <span className="text-primary font-serif italic font-normal">Apparel</span> Anak Muda
+                  </>
+                ) : (
+                  <>
+                    Sporty & Casual <br />
+                    <span className="text-primary font-serif italic font-normal">Apparel</span> for Youth
+                  </>
+                )}
+              </h2>
+              <div className="h-1 w-20 bg-primary rounded" />
+            </div>
+
+            {/* Right Col: SEO Optimized Narrative Copy */}
+            <div className="md:col-span-7 space-y-6 text-muted-foreground text-sm md:text-base leading-relaxed">
+              <p>
+                {lang === "id" ? (
+                  <>
+                    Didirikan sejak tahun 2017 di Sidoarjo, <strong>Khai Apparel</strong> hadir sebagai brand lokal Indonesia yang fokus melayani kebutuhan fashion harian anak muda aktif. Kami merancang setiap produk dengan memadukan unsur kenyamanan berolahraga (<em>sporty</em>) dan estetika jalanan yang santai (<em>casual</em>). 
+                  </>
+                ) : (
+                  <>
+                    Established in 2017 in Sidoarjo, <strong>Khai Apparel</strong> is an Indonesian local brand dedicated to the styling needs of active youth. We design each product by blending sporty functionality with casual urban aesthetics.
+                  </>
+                )}
+              </p>
+              <p>
+                {lang === "id" ? (
+                  <>
+                    Dari <strong>jersey dryfit premium</strong> untuk berolahraga, <strong>jaket parasit windbreaker</strong> untuk perlindungan bersepeda atau bermotor, hingga produk pelengkap harian seperti <strong>kaos kaki katun sporty</strong>, sandal selop nyaman, tas sepatu, dan topi trucker. Semua diproduksi dengan bangga di Indonesia menggunakan material berkualitas terbaik demi menjaga performa gaya Anda tetap maksimal sepanjang hari.
+                  </>
+                ) : (
+                  <>
+                    From <strong>premium dryfit jerseys</strong> for exercise, <strong>parachute windbreaker jackets</strong> for cycling or motorcycling protection, to daily accessories like <strong>sporty cotton socks</strong>, slide sandals, shoe bags, and trucker caps. Proudly crafted in Indonesia using high-grade materials to keep your daily styling comfortable and premium.
+                  </>
+                )}
+              </p>
+            </div>
+          </div>
+
+          {/* Key Value Cards */}
+          <div className="grid sm:grid-cols-3 gap-6 mt-16 pt-12 border-t border-border/60">
+            <div className="space-y-2.5">
+              <h3 className="font-bold text-foreground text-base">
+                {lang === "id" ? "⚡ Brand Lokal Sidoarjo" : "⚡ Indonesian Local Brand"}
+              </h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                {lang === "id" 
+                  ? "Dibuat bangga di Sidoarjo sejak 2017, mendukung industri kreatif dan ekosistem fashion lokal tanah air."
+                  : "Proudly manufactured in Sidoarjo since 2017, empowering the Indonesian local creative fashion industry."}
+              </p>
+            </div>
+            <div className="space-y-2.5">
+              <h3 className="font-bold text-foreground text-base">
+                {lang === "id" ? "🔥 Gaya Sporty & Kasual" : "🔥 Sporty & Casual Design"}
+              </h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                {lang === "id" 
+                  ? "Konsep athleisure yang fleksibel untuk diajak olahraga ringan maupun nongkrong santai bareng komunitas."
+                  : "Athleisure concept that easily transitions from light workouts to casual hangouts with your community."}
+              </p>
+            </div>
+            <div className="space-y-2.5">
+              <h3 className="font-bold text-foreground text-base">
+                {lang === "id" ? "💎 Material Pilihan Terbaik" : "💎 Premium Grade Materials"}
+              </h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                {lang === "id" 
+                  ? "Penggunaan kain bernapas tinggi seperti dryfit jacquard, katun bambu, dan taslan ripstop tahan cuaca."
+                  : "Utilizing highly breathable fabrics like dryfit jacquard, bamboo cotton, and weather-resistant taslan ripstop."}
+              </p>
+            </div>
           </div>
         </div>
       </section>

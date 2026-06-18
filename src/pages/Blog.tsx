@@ -5,6 +5,7 @@ import { format, isValid } from "date-fns";
 import { googleSheetsService, GPost } from "@/src/services/googleSheets";
 import { Loader2, Calendar, User, ChevronLeft, ChevronRight } from "lucide-react";
 import { useLanguage } from "@/src/contexts/LanguageContext";
+import SEO from "@/src/components/SEO";
 
 const POSTS_PER_PAGE = 6;
 
@@ -71,6 +72,11 @@ export default function Blog() {
 
   return (
     <div className="bg-background min-h-screen text-foreground">
+      <SEO
+        title="Artikel & Inspirasi Gaya Hidup — Khai Apparel"
+        description="Dapatkan tips padu padan gaya sporty casual anak muda, info gathering Khai Run Club Surabaya, dan kabar kebangkitan gerakan streetwear lokal dari Khai Apparel."
+        keywords="tips fashion sporty, streetwear anak muda, run club surabaya, brand baju lokal sidoarjo, gaya athleisure perkotaan"
+      />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-12">
         <header className="space-y-3">
           <p className="text-primary font-mono text-sm uppercase tracking-widest">{t.blog}</p>

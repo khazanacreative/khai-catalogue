@@ -12,3 +12,5 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://khai-catalogue.khazanacreative.com/sitemap.xml

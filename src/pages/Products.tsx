@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 import { Package, Loader2 } from "lucide-react";
 import { useLanguage } from "@/src/contexts/LanguageContext";
 import { productSheetsService, Product } from "@/src/services/productSheets";
+import SEO from "@/src/components/SEO";
 
 const formatPrice = (price: string) => {
   const num = parseFloat(price.replace(/[^0-9.-]+/g, ""));
@@ -102,6 +103,11 @@ export default function Products() {
 
   return (
     <div className="bg-background min-h-screen text-foreground">
+      <SEO
+        title="Katalog Resmi Khai Apparel — Koleksi Pakaian Sporty & Casual Anak Muda"
+        description="Jelajahi pilihan produk apparel premium dari Khai. Dapatkan kaos sporty, jersey dryfit, jaket parasit, celana outdoor, topi trucker, tas, dan kaos kaki berkualitas."
+        keywords="katalog baju sporty, pakaian kasual anak muda, jersey dryfit sidoarjo, jaket outdoor parasit, kaos distro premium, kaos kaki sporty, topi trucker"
+      />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
         <header className="space-y-3">
           <p className="text-primary font-mono text-sm uppercase tracking-widest flex items-center gap-2">

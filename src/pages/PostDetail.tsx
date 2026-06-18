@@ -6,6 +6,7 @@ import { Loader2, Calendar, User, ArrowLeft } from "lucide-react";
 import { motion } from "motion/react";
 import { useLanguage } from "@/src/contexts/LanguageContext";
 import MarkdownContent from "@/src/components/MarkdownContent";
+import SEO from "@/src/components/SEO";
 
 export default function PostDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -56,8 +57,28 @@ export default function PostDetail() {
     );
   }
 
+  // Generate dynamic Article schema JSON-LD
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    "headline": post.title,
+    "image": post.image_url ? [post.image_url] : [],
+    "datePublished": post.date,
+    "author": {
+      "@type": "Person",
+      "name": post.author || "Khai Apparel Crew"
+    }
+  };
+
   return (
     <div className="bg-background min-h-screen text-foreground">
+      <SEO
+        title={`${post.title} — Khai Apparel Blog`}
+        description={post.excerpt}
+        keywords="kegiatan komunitas, running club, fashion streetwear, local brand indonesia, athleisure anak muda"
+        image={post.image_url}
+        schema={articleSchema}
+      />
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}

@@ -4,6 +4,7 @@ import { useCart } from "@/src/contexts/CartContext";
 import { useLanguage } from "@/src/contexts/LanguageContext";
 import { Trash2, Plus, Minus, CreditCard, Wallet, Send, MessageCircle, ArrowLeft, Loader2, Check } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
+import SEO from "@/src/components/SEO";
 
 const SCRIPT_URL = import.meta.env.VITE_CHECKOUT_SCRIPT_URL || "";
 const DEFAULT_ADMIN_WA = "6287878644521";
@@ -208,6 +209,11 @@ export default function Checkout() {
 
   return (
     <div className="bg-background min-h-screen text-foreground">
+      <SEO
+        title="Checkout Pemesanan — Khai Apparel"
+        description="Selesaikan pengisian data dan formulir pemesanan produk Khai Apparel Anda untuk konfirmasi instan via WhatsApp."
+        keywords="checkout order, form pemesanan baju, kirim detail pesanan, beli pakaian olahraga"
+      />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-10">
         
         {/* Back Link */}
